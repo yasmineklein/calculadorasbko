@@ -1,83 +1,105 @@
-// Theme Manager (Modo Claro/Escuro Avançado)
-class ThemeManager {
-    constructor() {
-        this.dropdown = document.querySelector('.theme-dropdown');
-        this.btn = document.getElementById('themeDropdownBtn');
-        this.options = document.querySelectorAll('.theme-option');
-        this.body = document.body;
-        this.init();
-    }
+/* ----- Tema claro/escuro ----- */
+const root = document.documentElement;
+const btn = document.getElementById('temaBtn');
+const escuroSistema = matchMedia('(prefers-color-scheme: dark)');
 
-    init() {
-        if (!this.dropdown) return;
+function temaAtual() {
+    return root.dataset.theme || (escuroSistema.matches ? 'dark' : 'light');
+}
 
-        
-        const savedTheme = localStorage.getItem('theme') || 'auto';
-        this.applyTheme(savedTheme);
-
-        this.btn.addEventListener('click', (e) => {
-            e.stopPropagation(); 
-            this.dropdown.classList.toggle('active');
-        });
-
-        document.addEventListener('click', (e) => {
-            if (!this.dropdown.contains(e.target)) {
-                this.dropdown.classList.remove('active');
-            }
-        });
-
-        this.options.forEach(option => {
-            option.addEventListener('click', () => {
-                const theme = option.getAttribute('data-theme');
-                this.applyTheme(theme);
-                this.dropdown.classList.remove('active');
-            });
-        });
-
-        window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => {
-            if (localStorage.getItem('theme') === 'auto') {
-                this.applyTheme('auto');
-            }
-        });
-    }
-
-    applyTheme(theme) {
-
-        localStorage.setItem('theme', theme);
-
-        this.options.forEach(opt => {
-            if (opt.getAttribute('data-theme') === theme) {
-                opt.classList.add('selected');
-            } else {
-                opt.classList.remove('selected');
-            }
-        });
-
-        let isDark = true;
-        
-        if (theme === 'light') {
-            isDark = false;
-        } else if (theme === 'dark') {
-            isDark = true;
-        } else if (theme === 'auto') {
-
-            isDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
-        }
-
-        if (isDark) {
-            this.body.classList.remove('light-mode');
-        } else {
-            this.body.classList.add('light-mode');
-        }
+function aplicarTema(modo) {
+    root.dataset.theme = modo;
+    if (btn) {
+        btn.dataset.modo = modo;
+        btn.setAttribute('aria-label', modo === 'dark' ? 'Mudar para modo claro' : 'Mudar para modo escuro');
     }
 }
 
+try {
+    const salvo = localStorage.getItem('bko-tema');
+    aplicarTema(salvo || (escuroSistema.matches ? 'dark' : 'light'));
+} catch (e) {
+    aplicarTema('dark');
+}
+
+if (btn) {
+    btn.addEventListener('click', () => {
+        const novo = temaAtual() === 'dark' ? 'light' : 'dark';
+        aplicarTema(novo);
+        try { localStorage.setItem('bko-tema', novo); } catch (e) {}
+    });
+}
+
+escuroSistema.addEventListener('change', (e) => {
+    try {
+        if (!localStorage.getItem('bko-tema')) {
+            aplicarTema(e.matches ? 'dark' : 'light');
+        }
+    } catch (err) {}
+});
+
+/* ----- Animação de digitação contínua (mesmo comportamento do typed.js) ----- */
+function iniciarDigitacaoLoop(seletor, opcoes) {
+    const el = document.querySelector(seletor);
+    if (!el) return;
+
+    const {
+        strings,
+        typeSpeed = 80,
+        backSpeed = 50,
+        startDelay = 500,
+        backDelay = 2000,
+        limparInicio = false
+    } = opcoes;
+
+    const humanizar = (vel) => Math.round(Math.random() * vel / 2) + vel;
+    let indexString = 0;
+
+    el.style.minHeight = '1.2em';
+
+    function digitar(texto, pos) {
+        if (pos <= texto.length) {
+            el.textContent = texto.slice(0, pos);
+            setTimeout(() => digitar(texto, pos + 1), humanizar(typeSpeed));
+        } else {
+            setTimeout(() => apagar(texto, texto.length), backDelay);
+        }
+    }
+
+    function apagar(texto, pos) {
+        if (pos >= 0) {
+            el.textContent = texto.slice(0, pos);
+            setTimeout(() => apagar(texto, pos - 1), humanizar(backSpeed));
+        } else {
+            indexString = (indexString + 1) % strings.length;
+            setTimeout(() => digitar(strings[indexString], 0), 200);
+        }
+    }
+
+    if (limparInicio) {
+        el.textContent = '';
+        setTimeout(() => digitar(strings[0], 0), startDelay);
+    } else {
+        const textoInicial = el.textContent.trim();
+        setTimeout(() => {
+            if (textoInicial.length > 0) {
+                // Apaga o texto inicial antes de começar o loop, igual ao typed.js
+                indexString = strings.length - 1;
+                apagar(textoInicial, textoInicial.length);
+            } else {
+                digitar(strings[0], 0);
+            }
+        }, startDelay);
+    }
+}
+
+// Navigation & Smooth Scrolling
 class Navigation {
     constructor() {
         this.nav = document.querySelector('.nav');
         this.navToggle = document.querySelector('.nav-toggle');
         this.navLinks = document.querySelector('.nav-links');
-        
+
         this.init();
     }
 
@@ -90,26 +112,22 @@ class Navigation {
 
     setupScrollEffect() {
         let lastScroll = 0;
-        
+
         window.addEventListener('scroll', () => {
             const currentScroll = window.pageYOffset;
-            
-            if (currentScroll > 100) {
-                this.nav.style.background = 'rgba(0, 26, 51, 0.98)';
-                this.nav.style.backdropFilter = 'blur(20px)';
-            } else {
-                this.nav.style.background = 'transparent';
-                this.nav.style.backdropFilter = 'blur(10px)';
-            }
-            
+
+            this.nav.classList.toggle('scrolled', currentScroll > 80);
+
             if (window.innerWidth <= 768) {
                 if (currentScroll > lastScroll && currentScroll > 100) {
                     this.nav.style.transform = 'translateY(-100%)';
                 } else {
                     this.nav.style.transform = 'translateY(0)';
                 }
+            } else {
+                this.nav.style.transform = 'translateY(0)';
             }
-            
+
             lastScroll = currentScroll;
         });
     }
@@ -119,14 +137,14 @@ class Navigation {
             anchor.addEventListener('click', (e) => {
                 e.preventDefault();
                 const target = document.querySelector(anchor.getAttribute('href'));
-                
+
                 if (target) {
                     const offsetTop = target.offsetTop - 80;
                     window.scrollTo({
                         top: offsetTop,
                         behavior: 'smooth'
                     });
-                    
+
                     this.closeMobileMenu();
                 }
             });
@@ -139,7 +157,7 @@ class Navigation {
                 this.toggleMobileMenu();
             });
         }
-        
+
         document.addEventListener('click', (e) => {
             if (!this.nav.contains(e.target)) {
                 this.closeMobileMenu();
@@ -162,20 +180,20 @@ class Navigation {
     setupActiveNavLinks() {
         const sections = document.querySelectorAll('section[id]');
         const navLinks = document.querySelectorAll('.nav-links a[href^="#"]');
-        
+
         const observerOptions = {
             root: null,
             rootMargin: '-50% 0px -50% 0px',
             threshold: 0
         };
-        
+
         const observer = new IntersectionObserver((entries) => {
             entries.forEach(entry => {
                 if (entry.isIntersecting) {
                     const id = entry.target.getAttribute('id');
-                    
+
                     navLinks.forEach(link => link.classList.remove('active'));
-                    
+
                     const activeLink = document.querySelector(`.nav-links a[href="#${id}"]`);
                     if (activeLink) {
                         activeLink.classList.add('active');
@@ -183,21 +201,20 @@ class Navigation {
                 }
             });
         }, observerOptions);
-        
-        sections.forEach(section => {
-            observer.observe(section);
-        });
+
+        sections.forEach(section => observer.observe(section));
     }
 }
 
+// Animation on Scroll
 class AnimationOnScroll {
     constructor() {
         this.observerOptions = {
             root: null,
-            rootMargin: '0px 0px -100px 0px',
+            rootMargin: '0px 0px -80px 0px',
             threshold: 0.1
         };
-        
+
         this.init();
     }
 
@@ -208,11 +225,9 @@ class AnimationOnScroll {
 
     observeElements() {
         const elements = document.querySelectorAll('.card, .section-title');
-        
+
         elements.forEach(el => {
-            el.style.opacity = '0';
-            el.style.transform = 'translateY(30px)';
-            el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+            el.classList.add('reveal');
             this.observer.observe(el);
         });
     }
@@ -220,14 +235,14 @@ class AnimationOnScroll {
     handleIntersection(entries) {
         entries.forEach(entry => {
             if (entry.isIntersecting) {
-                entry.target.style.opacity = '1';
-                entry.target.style.transform = 'translateY(0)';
+                entry.target.classList.add('visible');
                 this.observer.unobserve(entry.target);
             }
         });
     }
 }
 
+// Parallax Effect
 class ParallaxEffect {
     constructor() {
         this.elements = document.querySelectorAll('.hero-image, .profile-img');
@@ -243,13 +258,14 @@ class ParallaxEffect {
     handleScroll() {
         const scrolled = window.pageYOffset;
         const rate = scrolled * -0.3;
-        
+
         this.elements.forEach(element => {
             element.style.transform = `translateY(${rate}px)`;
         });
     }
 }
 
+// Performance Optimization
 class PerformanceOptimizer {
     constructor() {
         this.init();
@@ -262,7 +278,7 @@ class PerformanceOptimizer {
 
     lazyLoadImages() {
         const images = document.querySelectorAll('img[data-src]');
-        
+
         const imageObserver = new IntersectionObserver((entries, observer) => {
             entries.forEach(entry => {
                 if (entry.isIntersecting) {
@@ -273,82 +289,60 @@ class PerformanceOptimizer {
                 }
             });
         });
-        
+
         images.forEach(img => imageObserver.observe(img));
     }
 
     preloadCriticalResources() {
-
         const profileImg = new Image();
-        profileImg.src = 'octopus.png'; 
+        profileImg.src = 'octopus.png';
     }
 }
 
 let navInstance;
 
+// Initialize everything when DOM is loaded
 document.addEventListener('DOMContentLoaded', () => {
-
+    // Inicia a animação contínua do título e subtítulo
     setTimeout(() => {
-        const titleElement = document.querySelector('#typed-title');
-        const subtitleElement = document.querySelector('#typed-subtitle');
+        iniciarDigitacaoLoop('#typed-title', {
+            strings: ['BackOffice', 'BKO'],
+            typeSpeed: 100,
+            backSpeed: 70,
+            startDelay: 800,
+            backDelay: 3000,
+            limparInicio: true
+        });
 
-        if (titleElement) {
-            titleElement.textContent = '';
-            
-            new Typed('#typed-title', {
-                strings: ['BackOffice', 'BKO'],
-                typeSpeed: 100,
-                startDelay: 800,
-                backSpeed: 70,
-                backDelay: 3000,
-                loop: true,
-                showCursor: false,
-                fadeOut: false,
-                preStringTyped: function() {
-                    titleElement.style.minHeight = '1.2em';
-                }
+        setTimeout(() => {
+            iniciarDigitacaoLoop('#typed-subtitle', {
+                strings: ['Automação', 'Calculadoras'],
+                typeSpeed: 60,
+                backSpeed: 40,
+                startDelay: 500,
+                backDelay: 2000,
+                limparInicio: false
             });
-        }
-
-        if (subtitleElement) {
-            setTimeout(() => {
-                new Typed('#typed-subtitle', {
-                    strings: [
-                        'Automação', 
-                        'Calculadoras'
-                    ],
-                    typeSpeed: 60,
-                    backSpeed: 40,
-                    backDelay: 2000,
-                    startDelay: 500,
-                    loop: true,
-                    showCursor: false,
-                    fadeOut: false,
-                    contentType: 'html',
-                    smartBackspace: false
-                });
-            }, 2500); 
-        }
+        }, 2500);
     }, 100);
 
     navInstance = new Navigation();
     new AnimationOnScroll();
     new ParallaxEffect();
     new PerformanceOptimizer();
-    
-    new ThemeManager();
 });
 
+// Keyboard navigation support
 document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') {
         navInstance?.closeMobileMenu();
     }
-    
+
     if (e.altKey) {
         const sections = ['home', 'menu'];
         const currentSection = document.querySelector('.nav-links a.active')?.getAttribute('href')?.substring(1) || 'home';
         const currentIndex = sections.indexOf(currentSection);
-        
+
         if (e.key === 'ArrowDown' && currentIndex < sections.length - 1) {
             document.querySelector(`#${sections[currentIndex + 1]}`).scrollIntoView({ behavior: 'smooth' });
         } else if (e.key === 'ArrowUp' && currentIndex > 0) {
@@ -357,16 +351,16 @@ document.addEventListener('keydown', (e) => {
     }
 });
 
+// Loading animation
 window.addEventListener('load', () => {
     document.body.classList.add('loaded');
-    
     document.body.style.opacity = '1';
-    
+
     const heroContent = document.querySelector('.hero-content');
     if (heroContent) {
         heroContent.style.opacity = '0';
         heroContent.style.transform = 'translateY(30px)';
-        
+
         setTimeout(() => {
             heroContent.style.transition = 'opacity 1s ease, transform 1s ease';
             heroContent.style.opacity = '1';
