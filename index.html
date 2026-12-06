@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="pt-BR" data-theme="">
 
 <head>
     <meta charset="utf-8">
     <title>BKO | Calculadoras</title>
-    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
     <meta name="title" content="Projeto de automação | BackOffice Calculadoras">
     <meta name="description" 
         content="Central de ferramentas para análise financeira, garantindo precisão matemática e otimização de rotinas do BackOffice.">
@@ -18,7 +18,7 @@
     
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
 </head>
 
 <body>
@@ -29,65 +29,6 @@
                 <li><a href="#menu">Menu</a></li>
             </ul>
             
-            <div class="theme-dropdown">
-                <button id="themeDropdownBtn" class="theme-btn" title="Configurações de Tema">
-                    <svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round">
-                        <circle cx="12" cy="12" r="10"></circle>
-                        <path d="M12 2a10 10 0 0 0 0 20z" fill="currentColor"></path>
-                    </svg>
-                </button>
-                
-                <div id="themeDropdownMenu" class="theme-menu">
-                    <button class="theme-option" data-theme="light">
-                        <span class="theme-icon">
-                            <svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round">
-                                <circle cx="12" cy="12" r="5"></circle>
-                                <line x1="12" y1="1" x2="12" y2="3"></line>
-                                <line x1="12" y1="21" x2="12" y2="23"></line>
-                                <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
-                                <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
-                                <line x1="1" y1="12" x2="3" y2="12"></line>
-                                <line x1="21" y1="12" x2="23" y2="12"></line>
-                                <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
-                                <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
-                            </svg>
-                        </span>
-                        <div class="theme-text">
-                            <span class="theme-title">Claro</span>
-                            <span class="theme-desc">Sempre claro</span>
-                        </div>
-                        <span class="theme-check"></span>
-                    </button>
-                    
-                    <button class="theme-option" data-theme="dark">
-                        <span class="theme-icon">
-                            <svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round">
-                                <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
-                            </svg>
-                        </span>
-                        <div class="theme-text">
-                            <span class="theme-title">Escuro</span>
-                            <span class="theme-desc">Sempre escuro</span>
-                        </div>
-                        <span class="theme-check"></span>
-                    </button>
-                    
-                    <button class="theme-option" data-theme="auto">
-                        <span class="theme-icon">
-                            <svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round">
-                                <circle cx="12" cy="12" r="10"></circle>
-                                <path d="M12 2a10 10 0 0 0 0 20z" fill="currentColor"></path>
-                            </svg>
-                        </span>
-                        <div class="theme-text">
-                            <span class="theme-title">Automático</span>
-                            <span class="theme-desc">Padrão do dispositivo</span>
-                        </div>
-                        <span class="theme-check"></span>
-                    </button>
-                </div>
-            </div>
-            
             <button class="nav-toggle" aria-label="Toggle navigation">
                 <span></span>
                 <span></span>
@@ -95,10 +36,10 @@
             </button>
         </div>  
     </nav>
+
     <main>
         <section id="home" class="hero">
             <div class="hero-content">
-                
                 <div class="hero-text">
                     <h1 class="hero-title">
                         <div class="names-container">
@@ -115,117 +56,113 @@
                     </div>
 
                     <p class="hero-description">
-                      Central de ferramentas para análise financeira, garantindo precisão matemática e otimização de rotinas do BackOffice.
+                        Central de ferramentas para análise financeira, garantindo precisão matemática e otimização de rotinas do BackOffice.
                     </p>
         
                     <div class="hero-actions">
-                      <a href="#menu" class="btn btn-secondary">Acessar Menu</a>
+                        <a href="#menu" class="btn btn-secondary">Acessar Menu</a>
                     </div>
                 </div>
                 
                 <div class="hero-image">
                     <div class="profile-img">
-                     <div class="profile-img-inner"></div>
+                        <div class="profile-img-inner"></div>
                     </div>
                 </div>
-
             </div>
         </section>
 
         <section id="menu" class="menu-section">
             <div class="container">
-              <h2 class="section-title">Nossas Calculadoras</h2>
-              
-              <div class="project-grid">
-                 
-                 <div class="card">
-                    <h3>Rediluição</h3>
-                    <p> Analisa os valores lançados no SIA e a necessidade de ajuste após a rediluição.</p>
-                    <a href="https://calculadorarediluicao.lovable.app" class="btn btn-secondary">Acessar
-                        <svg class="social-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="20" height="20">
-                            <path d="M12 14H8V18H12V14Z" stroke="currentColor" fill="currentColor"/> 
-                            <rect x="4" y="2" width="16" height="20" rx="2" stroke="currentColor" fill="none"/>
-                            <line x1="8" y1="6" x2="16" y2="6" />
-                            <line x1="16" y1="14" x2="16" y2="18" />
-                        </svg>
+                <h2 class="section-title">Nossas Calculadoras</h2>
+                
+                <div class="project-grid">
+                    <a class="card" href="https://calculadorarediluicao.lovable.app" target="_blank" rel="noopener">
+                        <div class="card-topo">
+                            <div class="card-tags">
+                                <span class="tag">Rediluição</span>
+                                <span class="tag">Antiparcelaleve</span>
+                            </div>
+                            <span class="seta"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+                        </div>
+                        <h3>Parcela Leve</h3>
+                        <p>Analisa os valores lançados no SIA, a necessidade de ajuste após a rediluição ou a verificação do saldo remanescente.</p>
                     </a>
-                 </div>
 
-                 <div class="card">
-                    <h3>Validador Financeiro de Mensalidades</h3>
-                    <p>Audita o faturamento do semestre contra regras de bolsas e exceções, apontando divergências.</p>
-                    <a href="https://audsemestralidade-web-studio.lovable.app/" class="btn btn-secondary">Acessar
-                        <svg class="social-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="20" height="20">
-                            <path d="M12 14H8V18H12V14Z" stroke="currentColor" fill="currentColor"/> 
-                            <rect x="4" y="2" width="16" height="20" rx="2" stroke="currentColor" fill="none"/>
-                            <line x1="8" y1="6" x2="16" y2="6" />
-                            <line x1="16" y1="14" x2="16" y2="18" />
-                        </svg>
+                    <a class="card" href="https://audsemestralidade-web-studio.lovable.app/" target="_blank" rel="noopener">
+                        <div class="card-topo">
+                            <div class="card-tags">
+                                <span class="tag">Auditoria</span>
+                            </div>
+                            <span class="seta"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+                        </div>
+                        <h3>Validador Financeiro de Mensalidades</h3>
+                        <p>Audita o faturamento do semestre contra regras de bolsas e exceções, apontando divergências.</p>
                     </a>
-                 </div>
 
-                 <div class="card">
-                    <h3>Plano Descasado - Taxa Tranc/Canc </h3>
-                    <p>Apura o saldo devedor gerado pela quebra de contrato em casos de evasão.</p>
-                    <a href="https://calc-taxapldesc.lovable.app/" class="btn btn-secondary">Acessar
-                        <svg class="social-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="20" height="20">
-                            <path d="M12 14H8V18H12V14Z" stroke="currentColor" fill="currentColor"/> 
-                            <rect x="4" y="2" width="16" height="20" rx="2" stroke="currentColor" fill="none"/>
-                            <line x1="8" y1="6" x2="16" y2="6" />
-                            <line x1="16" y1="14" x2="16" y2="18" />
-                        </svg>
-                    </a>
-                 </div>  
-    
-                 <div class="card">
-                    <h3>Bolsa Incentivo </h3>
-                    <p>Desmembra o percentual integral de desconto entre as bolsas Padrão e Incentivo.</p>
-                    <a href="https://projincentivo.lovable.app" class="btn btn-secondary">Acessar
-                        <svg class="social-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="20" height="20">
-                            <path d="M12 14H8V18H12V14Z" stroke="currentColor" fill="currentColor"/> 
-                            <rect x="4" y="2" width="16" height="20" rx="2" stroke="currentColor" fill="none"/>
-                            <line x1="8" y1="6" x2="16" y2="6" />
-                            <line x1="16" y1="14" x2="16" y2="18" />
-                        </svg>
-                    </a>
-                 </div>
+                    <a class="card" href="https://calc-taxapldesc.lovable.app/" target="_blank" rel="noopener">
+                        <div class="card-topo">
+                            <div class="card-tags">
+                                <span class="tag">Cancelamento</span>
+                            </div>
+                            <span class="seta"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+                        </div>
+                        <h3>Plano Descasado · Taxa Tranc/Canc</h3>
+                        <p>Apura o saldo devedor gerado pela quebra de contrato em casos de evasão.</p>
+                    </a>  
 
-                 <div class="card">
-                    <h3>Calculadora Campanha Padrão</h3>
-                    <p>Define o percentual de desconto com base na tabela de ingresso do aluno.</p>
-                    <a href="https://projcpadrao.lovable.app/" class="btn btn-secondary">Acessar
-                        <svg class="social-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="20" height="20">
-                            <path d="M12 14H8V18H12V14Z" stroke="currentColor" fill="currentColor"/> 
-                            <rect x="4" y="2" width="16" height="20" rx="2" stroke="currentColor" fill="none"/>
-                            <line x1="8" y1="6" x2="16" y2="6" />
-                            <line x1="16" y1="14" x2="16" y2="18" />
-                        </svg>
+                    <a class="card" href="https://projincentivo.lovable.app" target="_blank" rel="noopener">
+                        <div class="card-topo">
+                            <div class="card-tags">
+                                <span class="tag">Bolsas</span>
+                            </div>
+                            <span class="seta"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+                        </div>
+                        <h3>Bolsa Incentivo</h3>
+                        <p>Desmembra o percentual integral de desconto entre as bolsas Padrão e Incentivo.</p>
                     </a>
-                 </div>       
-                 
-                 <div class="card">
-                    <h3>Calculadora de Antecipação</h3>
-                    <p>Aplica as regras de desconto vigentes para a quitação adiantada de ciclos.</p>
-                    <a href="https://simantecipacao.lovable.app/" class="btn btn-secondary">Acessar
-                        <svg class="social-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="20" height="20">
-                            <path d="M12 14H8V18H12V14Z" stroke="currentColor" fill="currentColor"/> 
-                            <rect x="4" y="2" width="16" height="20" rx="2" stroke="currentColor" fill="none"/>
-                            <line x1="8" y1="6" x2="16" y2="6" />
-                            <line x1="16" y1="14" x2="16" y2="18" />
-                        </svg>
-                    </a>
-                 </div> 
-   
+
+                    <a class="card" href="https://projcpadrao.lovable.app/" target="_blank" rel="noopener">
+                        <div class="card-topo">
+                            <div class="card-tags">
+                                <span class="tag">Bolsas</span>
+                            </div>
+                            <span class="seta"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+                        </div>
+                        <h3>Calculadora Campanha Padrão</h3>
+                        <p>Define o percentual de desconto com base na tabela de ingresso do aluno.</p>
+                    </a>       
+                    
+                    <a class="card" href="https://simantecipacao.lovable.app/" target="_blank" rel="noopener">
+                        <div class="card-topo">
+                            <div class="card-tags">
+                                <span class="tag">Quitação</span>
+                            </div>
+                            <span class="seta"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+                        </div>
+                        <h3>Calculadora de Antecipação</h3>
+                        <p>Aplica as regras de desconto vigentes para a quitação adiantada de ciclos.</p>
+                    </a> 
+                </div>
             </div>
         </section>
-
     </main>
     
     <footer class="footer">
         <div class="container">
-         <p>&copy; 2026 Yasmine Klein.</p>
+            <p>&copy; 2026 Yasmine Klein.</p>
         </div>
     </footer>
+
+    <button class="tema-btn" id="temaBtn" type="button" aria-label="Alternar tema claro e escuro">
+        <svg class="sol" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <circle cx="12" cy="12" r="4.2"/>
+            <path d="M12 2.5v2.2M12 19.3v2.2M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6"/>
+        </svg>
+        <svg class="lua" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round">
+            <path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/>
+        </svg>
+    </button>
 
     <script src="typed.js"></script>
     <script src="custom.js"></script>
